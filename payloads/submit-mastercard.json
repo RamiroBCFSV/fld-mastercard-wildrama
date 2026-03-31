@@ -1,0 +1,19 @@
+{
+  "refId": "7f89c42b-9e22-4217-be09-4c017464ff29",
+  "timestamp": "2026-03-17T10:00:00-06:00",
+  "icaNumber": "1076",
+  "providerId": "10",
+  "transactionIdentifiers": [
+    {
+      "cfcKey": "ARN",
+      "cfcValue": "0712141161891099999900"
+    }
+  ],
+  "cardNumber": "5505135664572870008",
+  "transactionAmount": "1000",
+  "transactionDate": "20260115",
+  "fraudTypeCode": "01",
+  "accountDeviceType": "1",
+  "cardInPossession": "Y"
+}
+

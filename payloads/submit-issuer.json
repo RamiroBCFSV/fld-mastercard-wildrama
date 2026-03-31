@@ -1,0 +1,43 @@
+{
+  "refId": "36c9e3f4-8a46-4d7c-895e-202e3267598b",
+  "timestamp": "2026-03-17T10:00:00-06:00",
+  "icaNumber": "1076",
+  "transactionIdentifiers": [
+    {
+      "cfcKey": "ARN",
+      "cfcValue": "01111114320000000032087"
+    }
+  ],
+  "acquirerId": "2742",
+  "cardNumber": "5587450000000008074",
+  "fraudTypeCode": "01",
+  "fraudSubTypeCode": "U",
+  "cardProductCode": "CIR",
+  "transactionDate": "20260115",
+  "settlementDate": "20260116",
+  "transactionAmount": "56823",
+  "transactionCurrencyCode": "840",
+  "billingAmount": "56823",
+  "billingCurrencyCode": "840",
+  "merchantId": "6698696",
+  "merchantName": "BANKNEWPORT",
+  "merchantCity": "Phoenix",
+  "merchantStateProvinceCode": "AZ",
+  "merchantCountryCode": "USA",
+  "merchantPostalCode": "85001",
+  "merchantCategoryCode": "6011",
+  "terminalAttendanceIndicator": "0",
+  "terminalId": "5055D305",
+  "terminalOperatingEnvironment": "1",
+  "cardholderPresenceIndicator": "0",
+  "cardPresenceIndicator": "1",
+  "cardInPossession": "Y",
+  "catLevelIndicator": "2",
+  "terminalCapabilityIndicator": "0",
+  "posEntryMode": "00",
+  "cvcInvalidIndicator": "M",
+  "avsResponseCode": "U",
+  "authResponseCode": "00",
+  "accountDeviceType": "A"
+}
+

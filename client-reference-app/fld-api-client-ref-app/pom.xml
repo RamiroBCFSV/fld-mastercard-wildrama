@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.mastercard.fld</groupId>
+    <artifactId>fld-api-client-ref-app</artifactId>
+    <version>1.0.1</version>
+
+    <properties>
+        <java.version>1.8</java.version>
+        <maven.compiler.source>${java.version}</maven.compiler.source>
+        <maven.compiler.target>${java.version}</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <!-- Mastercard oauth1 signer library - See: https://github.com/Mastercard/oauth1-signer-java/releases -->
+        <oauth1-signer-version>1.5.1</oauth1-signer-version>
+
+        <!-- Dependencies used by the generated sources -->
+        <okhttp-version>4.9.1</okhttp-version>
+        <gson-version>2.8.6</gson-version>
+        <gson-fire-version>1.8.5</gson-fire-version>
+        <swagger-core-version>1.6.2</swagger-core-version>
+        <threetenbp-version>1.5.0</threetenbp-version>
+        <junit-version>4.13.2</junit-version>
+        <jsr305-version>3.0.2</jsr305-version>
+        <junit.jupiter.version>5.6.3</junit.jupiter.version>
+
+        <!-- Mastercard Encryption Library -->
+        <client-encryption-version>1.7.1</client-encryption-version>
+        <javax-annotation-version>1.3.2</javax-annotation-version>
+   </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.squareup.okhttp3</groupId>
+            <artifactId>okhttp</artifactId>
+            <version>${okhttp-version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>com.squareup.okhttp3</groupId>
+            <artifactId>logging-interceptor</artifactId>
+            <version>${okhttp-version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>com.google.code.gson</groupId>
+            <artifactId>gson</artifactId>
+            <version>${gson-version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>io.gsonfire</groupId>
+            <artifactId>gson-fire</artifactId>
+            <version>${gson-fire-version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>io.swagger</groupId>
+            <artifactId>swagger-annotations</artifactId>
+            <version>${swagger-core-version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.threeten</groupId>
+            <artifactId>threetenbp</artifactId>
+            <version>${threetenbp-version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>com.google.code.findbugs</groupId>
+            <artifactId>jsr305</artifactId>
+            <version>${jsr305-version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>com.mastercard.developer</groupId>
+            <artifactId>oauth1-signer</artifactId>
+            <version>${oauth1-signer-version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>${junit-version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>com.mastercard.developer</groupId>
+            <artifactId>client-encryption</artifactId>
+            <version>${client-encryption-version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>javax.annotation</groupId>
+            <artifactId>javax.annotation-api</artifactId>
+            <version>${javax-annotation-version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.mockito</groupId>
+            <artifactId>mockito-all</artifactId>
+            <version>1.10.19</version>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.openapitools</groupId>
+            <artifactId>jackson-databind-nullable</artifactId>
+            <version>0.2.3</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-api</artifactId>
+            <version>2.20.0</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-core</artifactId>
+            <version>2.20.0</version>
+        </dependency>
+
+        <dependency>
+            <groupId>javax.ws.rs</groupId>
+            <artifactId>javax.ws.rs-api</artifactId>
+            <version>2.1.1</version>
+        </dependency>
+
+        <dependency>
+			<groupId>org.junit.jupiter</groupId>
+			<artifactId>junit-jupiter-api</artifactId>
+			<version>${junit.jupiter.version}</version>
+			<scope>test</scope>
+		</dependency>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <version>RELEASE</version>
+            <scope>compile</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.openapitools</groupId>
+                <artifactId>openapi-generator-maven-plugin</artifactId>
+                <version>5.4.0</version>
+
+                <executions>
+                    <!-- Confirmed fraud-->
+                    <execution>
+                        <id>confirmed-fraud-api-rest-client</id>
+
+                        <goals>
+                            <goal>generate</goal>
+                        </goals>
+
+                        <configuration>
+                            <inputSpec>${project.basedir}/src/main/resources/confirmed/confirmed-swagger.yaml</inputSpec>
+                            <generatorName>java</generatorName>
+                            <!-- No "library" element here means the plugin will use the default 
+								library template ("okhttp-gson") -->
+                            <configOptions>
+                                <sourceFolder>src/gen/java/</sourceFolder>
+                            </configOptions>
+                            <!-- Normally the artifact version would match the fld API Documentation 
+								Version -->
+                            <apiPackage>com.mastercard.fld.api.fld.confirmed.api</apiPackage>
+                            <groupId>com.mastercard.fld.api.fld</groupId>
+                            <artifactId>fld-confirmed-v1</artifactId>
+                            <modelPackage>com.mastercard.fld.api.fld.confirmed.model</modelPackage>
+                        </configuration>
+                    </execution>
+
+                    <!-- Suspected fraud -->
+                    <execution>
+                        <id>suspected-fraud-api-rest-client</id>
+
+                        <goals>
+                            <goal>generate</goal>
+                        </goals>
+
+                        <configuration>
+                            <inputSpec>${project.basedir}/src/main/resources/suspected/suspected-swagger.yaml</inputSpec>
+                            <generatorName>java</generatorName>
+                            <!-- No "library" element here means the plugin will use the default 
+                                library template ("okhttp-gson") -->
+                            <configOptions>
+                                <sourceFolder>src/gen/java/</sourceFolder>
+                            </configOptions>
+                            <!-- Normally the artifact version would match the fld API Documentation 
+                                Version -->
+                            <apiPackage>com.mastercard.fld.api.fld.suspected.api</apiPackage>
+                            <groupId>com.mastercard.fld.api.fld</groupId>
+                            <artifactId>fld-suspected-v1</artifactId>
+                            <modelPackage>com.mastercard.fld.api.fld.suspected.model</modelPackage>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <plugin>
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+                <version>0.8.5</version>
+
+                <configuration>
+                    <excludes>
+                        <exclude>com.mastercard.fld.utility.RequestHelper</exclude>
+                    </excludes>
+                </configuration>
+
+                <executions>
+                    <execution>
+                        <id>pre-unit-test</id>
+                        <goals>
+                            <goal>prepare-agent</goal>
+                        </goals>
+                    </execution>
+
+                    <execution>
+                        <id>post-unit-test</id>
+                        <phase>test</phase>
+                        <goals>
+                            <goal>report</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>

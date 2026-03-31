@@ -1,0 +1,60 @@
+@Library('JenkinsSharedLib') _
+pipeline {
+
+  agent {
+    node {
+      label 'jnk4stl10'
+    }
+  }
+
+  environment {
+    sonarProjectKey = "fld-reference-app-key"
+    sonarProjectName = "fld-reference-app"
+    sonarQualityGate = "SES Level 3 Quality"
+  }
+
+  stages {
+    stage('Setup project in Sonar') {
+      tools {
+        jdk 'ZJDK11'
+      }
+
+      steps {
+        println "Building for branch ${env.BRANCH_NAME}"
+        sonarProjectSetup([sonarProjectKey: "${sonarProjectKey}", sonarProjectName: "${sonarProjectName}", sonarBranchName: "${env.BRANCH_NAME}", sonarBranchName: '${env.BRANCH_NAME}',sonarQualityGateId: "${sonarQualityGate}"])
+      }
+    }
+
+    stage('build and package code') {
+      steps {
+        withEnv(["PATH+MAVEN=${env.M3}/bin"]) {
+          println "Building and packaging code"
+          sh 'mvn  -DskipTests clean package'
+        }
+      }
+    }
+
+    stage('Run Tests and Gather Coverage') {
+      steps {
+        sh "${tool 'M3'}/bin/mvn org.jacoco:jacoco-maven-plugin:prepare-agent install"
+        sh "${tool 'M3'}/bin/mvn org.jacoco:jacoco-maven-plugin:report"
+      }
+    }
+
+    stage('run test and check quality gates') {
+      tools {
+        jdk 'ZJDK11'
+      }
+
+      steps {
+        withEnv(["PATH+MAVEN=${env.M3}/bin"]) {
+
+          println "Publishing results to Sonar"
+          withCredentials([string(credentialsId: 'jnk-sonar-token', variable: 'SONAR_LOGIN_TOKEN')]) {
+            sh "mvn sonar:sonar -Dsonar.login=${SONAR_LOGIN_TOKEN} -Dsonar.projectKey='${sonarProjectKey}' -Dsonar.projectname='${sonarProjectName}' -Dsonar.branch.name='${env.BRANCH_NAME}' -Dsonar.language=java -Dsonar.sourceEncoding=UTF-8"
+          }
+        }
+      }
+    }
+  }
+}
